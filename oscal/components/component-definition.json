@@ -1,0 +1,223 @@
+{
+  "component-definition": {
+    "uuid": "8bbca193-cac5-46cf-b538-0d8544956ac9",
+    "metadata": {
+      "title": "Acme Health CMMC Level 2 capstone",
+      "last-modified": "2026-12-29T16:27:03.422054+00:00",
+      "version": "1.0.0",
+      "oscal-version": "1.2.1"
+    },
+    "components": [
+      {
+        "uuid": "295e79a9-7c06-4a11-bfd6-aefef35389bc",
+        "type": "service",
+        "title": "Acme Health Patient Intake API",
+        "description": "Sandbox patient intake workload with Terraform hardening, Rego controls and a signed evidence pipeline. Course mapping to NIST SP 800-171 Rev. 3; not a formal certification.",
+        "props": [
+          {
+            "name": "evidence-version-id",
+            "value": "s.y9puAvS5HbJz8MhWa77SDJA0vYMwHw"
+          }
+        ],
+        "control-implementations": [
+          {
+            "uuid": "52f89e9e-a36d-4800-ad0c-f9604a891bde",
+            "source": "https://raw.githubusercontent.com/usnistgov/oscal-content/v1.5.0/nist.gov/SP800-171/rev3/json/NIST_SP800-171_rev3_catalog.json",
+            "description": "Implemented technical control scope and supporting audit evidence.",
+            "implemented-requirements": [
+              {
+                "uuid": "986f5d9d-b341-4e40-b7f3-eea07e56fc1c",
+                "control-id": "SP_800_171_03.01.05",
+                "description": "Lambda IAM policies restrict workload permissions to necessary data and KMS actions. The least-privilege gate rejects wildcard actions.",
+                "props": [
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_iam_role.lambda"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_iam_role_policy.lambda_inline"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_iam_role_policy.lambda_kms"
+                  },
+                  {
+                    "name": "policy-file",
+                    "value": "policies/iam_least_privilege.rego"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz",
+                    "rel": "evidence"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz.sig.bundle",
+                    "rel": "signature"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz.sha256",
+                    "rel": "checksum"
+                  }
+                ]
+              },
+              {
+                "uuid": "7f5e8e7c-f7d8-4552-84f7-d013fbac9077",
+                "control-id": "SP_800_171_03.03.01",
+                "description": "Multi-region CloudTrail records management events to a dedicated log bucket with log-file validation enabled.",
+                "props": [
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_cloudtrail.main"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket.cloudtrail"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz",
+                    "rel": "evidence"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz.sig.bundle",
+                    "rel": "signature"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz.sha256",
+                    "rel": "checksum"
+                  }
+                ]
+              },
+              {
+                "uuid": "62b316b6-d7cc-4c82-92da-05f0a3bece98",
+                "control-id": "SP_800_171_03.08.09",
+                "description": "Versioning and KMS encryption protect retained S3 object versions. PR #2 demonstrated rejection of suspended versioning. This is partial backup-control coverage; a full backup and recovery exercise is outside the lab scope.",
+                "props": [
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_versioning.uploads"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_versioning.evidence"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_server_side_encryption_configuration.uploads"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_server_side_encryption_configuration.evidence"
+                  },
+                  {
+                    "name": "policy-file",
+                    "value": "policies/s3_versioning.rego"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz",
+                    "rel": "evidence"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz.sig.bundle",
+                    "rel": "signature"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz.sha256",
+                    "rel": "checksum"
+                  }
+                ]
+              },
+              {
+                "uuid": "464a4f52-0f2d-447b-8d82-4eefd161e859",
+                "control-id": "SP_800_171_03.13.08",
+                "description": "Bucket policies deny non-TLS access; customer-managed KMS encryption protects stored intake data.",
+                "props": [
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_policy.uploads_tls"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_policy.evidence_tls"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_dynamodb_table.intake"
+                  },
+                  {
+                    "name": "policy-file",
+                    "value": "policies/s3_tls.rego"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz",
+                    "rel": "evidence"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz.sig.bundle",
+                    "rel": "signature"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz.sha256",
+                    "rel": "checksum"
+                  }
+                ]
+              },
+              {
+                "uuid": "0199579c-ba53-406c-adac-eb81412c6f9d",
+                "control-id": "SP_800_171_03.13.11",
+                "description": "The infrastructure uses a rotating customer-managed KMS key for S3 and DynamoDB. The policy checks validate encryption configuration; they do not independently attest FIPS module certification.",
+                "props": [
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_kms_key.phi"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_server_side_encryption_configuration.uploads"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_dynamodb_table.intake"
+                  },
+                  {
+                    "name": "terraform-resource",
+                    "value": "aws_s3_bucket_server_side_encryption_configuration.evidence"
+                  },
+                  {
+                    "name": "policy-file",
+                    "value": "policies/s3_kms_encryption.rego"
+                  },
+                  {
+                    "name": "policy-file",
+                    "value": "policies/dynamodb_kms.rego"
+                  }
+                ],
+                "links": [
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz",
+                    "rel": "evidence"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz.sig.bundle",
+                    "rel": "signature"
+                  },
+                  {
+                    "href": "s3://acme-health-intake-evidence-359754d4/runs/52558814044/evidence-52558814044-f5cf11d5daad3e9a0ce3a031dfc1385cc28c2970.tar.gz.sha256",
+                    "rel": "checksum"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

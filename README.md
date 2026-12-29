@@ -78,3 +78,19 @@ cgep-app-starter/
 ## License
 
 MIT. Fork freely. Submissions remain learners' own work.
+
+## Capstone verification
+
+Primary framework: CMMC Level 2. See [WRITEUP.md](WRITEUP.md) for scope, decisions, evidence and remaining gaps.
+
+- [Passing PR #1](https://github.com/shreyashankam7/cgep-app-starter/pull/1)
+- [Blocked PR #2](https://github.com/shreyashankam7/cgep-app-starter/pull/2)
+- [Verified evidence run](https://github.com/shreyashankam7/cgep-app-starter/actions/runs/52558814044)
+- [OSCAL component](oscal/components/component-definition.json) and [profile](oscal/profiles/cge-p-minimum.json)
+
+From the repository root, with OPA, AWS CLI, Python, Cosign and authorized read access to the private vault and KMS key, run:
+
+    opa test ./policies -v
+    bash scripts/verify-capstone-evidence.sh acme-health-intake-evidence-359754d4 52558814044
+
+Expected result: CHAIN INTACT. The verifier checks the exact bundle version, SHA-256, Cosign identity and active Object Lock retention. Use a newer successful main-branch run ID to verify recent evidence. Do not make the vault public or share credentials.
