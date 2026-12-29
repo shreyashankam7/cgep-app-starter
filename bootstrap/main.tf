@@ -73,7 +73,7 @@ data "aws_iam_policy_document" "plan_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${local.repo}:pull_request"]
+      values   = ["repo:shreyashankam7@321783006/cgep-app-starter@1467528702:pull_request"]
     }
   }
 }
@@ -96,7 +96,7 @@ data "aws_iam_policy_document" "apply_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${local.repo}:ref:refs/heads/main"]
+      values   = ["repo:shreyashankam7@321783006/cgep-app-starter@1467528702:ref:refs/heads/main"]
     }
   }
 }
